@@ -4,10 +4,14 @@ import hero from "@/assets/hero.jpg.asset.json";
 
 /** Seção principal (hero) da página inicial com imagem de destaque e CTAs. */
 export function HeroSection() {
+  const heroSrc = hero.url.startsWith("/")
+    ? `${import.meta.env.BASE_URL}${hero.url.slice(1)}`
+    : hero.url;
+
   return (
     <section className="relative overflow-hidden">
       <img
-        src={hero.url}
+        src={heroSrc}
         alt="Carro brilhando no estúdio da Estética do Marcos"
         fetchPriority="high"
         width={1792}
